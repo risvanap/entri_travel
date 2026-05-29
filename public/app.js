@@ -47,6 +47,26 @@ function getPayload() {
   };
 }
 
+async function readApiResponse(response) {
+  const text = await response.text();
+  const contentType = response.headers.get("content-type") || "";
+
+  if (contentType.includes("application/json")) {
+    try {
+      return text ? JSON.parse(text) : {};
+    } catch {
+      throw new Error("The server returned invalid JSON. Please restart the backend and try again.");
+    }
+  }
+
+  if (response.ok) {
+    throw new Error("The server returned a non-JSON response. Please check that the backend is running correctly.");
+  }
+
+  const preview = text.replace(/\s+/g, " ").trim().slice(0, 180);
+  throw new Error(preview || `Request failed with status ${response.status}.`);
+}
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   setStatus("Generating your itinerary...");
@@ -64,7 +84,7 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify(getPayload())
     });
 
-    const data = await response.json();
+    const data = await readApiResponse(response);
 
     if (!response.ok) {
       throw new Error(data.error || "Could not generate a plan.");
