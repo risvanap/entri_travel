@@ -1,0 +1,19 @@
+{
+  "name": "ai-travel-planner-gemini",
+  "version": "1.0.0",
+  "description": "Simple AI travel planner with a safe Gemini Flash-Lite backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "travel",
+    "planner",
+    "gemini",
+    "ai"
+  ],
+  "license": "MIT"
+}

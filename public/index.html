@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Travel Planner</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="planner-panel" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">Gemini Flash-Lite planner</p>
+          <h1 id="page-title">Plan a trip in minutes</h1>
+          <p>Enter the essentials and get a day-by-day itinerary with food, transport, budget, packing, and safety notes.</p>
+        </div>
+
+        <form id="planner-form" class="planner-form">
+          <label>
+            Destination
+            <input id="destination" name="destination" type="text" maxlength="80" placeholder="Tokyo, Japan" required>
+          </label>
+
+          <div class="form-grid">
+            <label>
+              Days
+              <input id="days" name="days" type="number" min="1" max="21" value="5" required>
+            </label>
+
+            <label>
+              Start date
+              <input id="startDate" name="startDate" type="date">
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Budget
+              <select id="budget" name="budget" required>
+                <option value="budget friendly">Budget friendly</option>
+                <option value="mid range" selected>Mid range</option>
+                <option value="premium">Premium</option>
+              </select>
+            </label>
+
+            <label>
+              Style
+              <select id="travelStyle" name="travelStyle" required>
+                <option value="relaxed">Relaxed</option>
+                <option value="balanced" selected>Balanced</option>
+                <option value="packed and adventurous">Packed and adventurous</option>
+                <option value="family friendly">Family friendly</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Travelers
+            <input id="travelers" name="travelers" type="text" maxlength="60" placeholder="Solo, couple, family, friends">
+          </label>
+
+          <label>
+            Interests
+            <textarea id="interests" name="interests" rows="4" maxlength="220" placeholder="Street food, museums, nature, shopping, nightlife"></textarea>
+          </label>
+
+          <button id="submit-button" type="submit">
+            <span>Generate plan</span>
+          </button>
+
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="result-panel" aria-labelledby="result-title">
+        <div class="result-header">
+          <div>
+            <p class="eyebrow">Your itinerary</p>
+            <h2 id="result-title">Ready when you are</h2>
+          </div>
+          <button id="copy-button" class="secondary-button" type="button" disabled>Copy</button>
+        </div>
+        <article id="result" class="result empty">
+          Fill out the trip details, then generate a plan. Your API key stays on the backend.
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
