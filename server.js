@@ -242,6 +242,7 @@ function serveStatic(req, res) {
     const contentType = MIME_TYPES[path.extname(filePath).toLowerCase()] || "application/octet-stream";
     res.writeHead(200, {
       "Content-Type": contentType,
+      "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff"
     });
     res.end(content);
